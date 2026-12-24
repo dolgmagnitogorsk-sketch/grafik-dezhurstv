@@ -3,81 +3,80 @@ html, body { width: 100%; overflow-x: hidden; }
 body {
   font-family: -apple-system, Roboto, "Segoe UI", Arial, sans-serif;
   background: #f2f5f9; color: #1c2733;
-  min-height: 100vh; font-size: 34px; padding: 0;
+  min-height: 100vh; font-size: 27px; padding: 0;
 }
 header {
-  background: #16283c; color: #fff; padding: 24px 20px 0;
+  background: #16283c; color: #fff; padding: 19px 16px 0;
   position: sticky; top: 0; z-index: 10; width: 100%;
 }
-header h1 { font-size: 43px; font-weight: 700; }
-.tabs { display: flex; margin-top: 20px; }
+header h1 { font-size: 34px; font-weight: 700; }
+.tabs { display: flex; margin-top: 16px; }
 .tab {
   flex: 1; background: none; border: none; color: #9db2c8;
-  font-size: 34px; padding: 20px 4px; cursor: pointer;
-  border-bottom: 5px solid transparent;
+  font-size: 27px; padding: 16px 4px; cursor: pointer;
+  border-bottom: 4px solid transparent;
 }
 .tab.active { color: #fff; border-bottom-color: #4fc3f7; font-weight: 600; }
-main { padding: 24px 16px 70px; width: 100%; }
+main { padding: 19px 13px 56px; width: 100%; }
 
 .controls {
-  display: flex; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; align-items: stretch;
+  display: flex; gap: 11px; margin-bottom: 21px; flex-wrap: wrap; align-items: stretch;
 }
 input[type=date] {
-  flex: 1 1 240px; max-width: 320px;
-  padding: 26px 16px; font-size: 34px;
-  border: 2px solid #c3cfdb; border-radius: 16px; background: #fff; height: 110px;
+  flex: 1 1 200px; max-width: 260px;
+  padding: 21px 13px; font-size: 27px;
+  border: 2px solid #c3cfdb; border-radius: 13px; background: #fff; height: 88px;
 }
 select {
-  flex: 1; min-width: 200px; padding: 26px 18px; font-size: 34px;
-  border: 2px solid #c3cfdb; border-radius: 16px; background: #fff;
+  flex: 1; min-width: 160px; padding: 21px 14px; font-size: 27px;
+  border: 2px solid #c3cfdb; border-radius: 13px; background: #fff;
 }
 button.act {
-  flex: 1 1 160px; padding: 26px 24px; font-size: 34px;
-  border: none; border-radius: 16px;
-  background: #4fc3f7; color: #08283c; cursor: pointer; font-weight: 600; height: 110px;
+  flex: 1 1 130px; padding: 21px 19px; font-size: 27px;
+  border: none; border-radius: 13px;
+  background: #4fc3f7; color: #08283c; cursor: pointer; font-weight: 600; height: 88px;
 }
 
 .card {
-  background: #fff; border-radius: 18px; padding: 22px 24px;
-  margin-bottom: 18px; box-shadow: 0 2px 6px rgba(20,40,60,.10);
+  background: #fff; border-radius: 14px; padding: 18px 19px;
+  margin-bottom: 14px; box-shadow: 0 2px 6px rgba(20,40,60,.10);
 }
 .card .role {
-  font-size: 26px; text-transform: uppercase; letter-spacing: .6px;
-  color: #7b8a99; margin-bottom: 14px; font-weight: 600;
+  font-size: 21px; text-transform: uppercase; letter-spacing: .5px;
+  color: #7b8a99; margin-bottom: 11px; font-weight: 600;
 }
 .chip {
   display: inline-block; background: #e6f4ea; color: #1e6b34;
-  border-radius: 30px; padding: 14px 24px; margin: 5px 8px 5px 0;
-  font-size: 36px; font-weight: 600;
+  border-radius: 24px; padding: 11px 19px; margin: 4px 6px 4px 0;
+  font-size: 29px; font-weight: 600;
 }
 .morg-card {
-  background: #fff8e1; border-left: 8px solid #ffa726;
-  border-radius: 18px; padding: 22px 24px; margin-top: 18px;
+  background: #fff8e1; border-left: 6px solid #ffa726;
+  border-radius: 14px; padding: 18px 19px; margin-top: 14px;
   box-shadow: 0 2px 6px rgba(20,40,60,.10);
 }
 .morg-card .morg-label {
-  font-size: 26px; text-transform: uppercase; letter-spacing: .6px;
-  color: #b07d1a; margin-bottom: 10px; font-weight: 600;
+  font-size: 21px; text-transform: uppercase; letter-spacing: .5px;
+  color: #b07d1a; margin-bottom: 8px; font-weight: 600;
 }
-.morg-card .morg-text { font-size: 38px; font-weight: 700; color: #5d4037; }
-.day-title { font-size: 41px; font-weight: 700; margin: 10px 0 22px; }
-.empty { text-align: center; color: #7b8a99; padding: 60px 10px; font-size: 34px; }
+.morg-card .morg-text { font-size: 30px; font-weight: 700; color: #5d4037; }
+.day-title { font-size: 33px; font-weight: 700; margin: 8px 0 18px; }
+.empty { text-align: center; color: #7b8a99; padding: 48px 10px; font-size: 27px; }
 .off { color: #b03a3a; }
 .panel { display: none; }
 .panel.active { display: block; }
-.loading { text-align: center; color: #7b8a99; padding: 50px; font-size: 34px; }
+.loading { text-align: center; color: #7b8a99; padding: 40px; font-size: 27px; }
 
-/* баннер установки */
 .install-banner {
   position: fixed; bottom: 0; left: 0; right: 0;
-  background: #16283c; color: #fff; padding: 16px 20px;
-  display: flex; align-items: center; gap: 12px;
-  font-size: 22px; z-index: 100; box-shadow: 0 -2px 8px rgba(0,0,0,.2);
+  background: #16283c; color: #fff; padding: 13px 16px;
+  display: flex; align-items: center; gap: 10px;
+  font-size: 18px; z-index: 100; box-shadow: 0 -2px 8px rgba(0,0,0,.2);
 }
 .install-banner button {
-  background: #4fc3f7; color: #08283c; border: none; border-radius: 12px;
-  padding: 14px 22px; font-size: 22px; font-weight: 600; cursor: pointer;
+  background: #4fc3f7; color: #08283c; border: none; border-radius: 10px;
+  padding: 11px 18px; font-size: 18px; font-weight: 600; cursor: pointer;
 }
 .install-banner #installClose {
-  background: transparent; color: #fff; font-size: 28px; padding: 8px 14px;
+  background: transparent; color: #fff; font-size: 22px; padding: 6px 11px;
 }
