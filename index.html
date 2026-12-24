@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>График дежурств</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#16283c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="График">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
+
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>График дежурств</h1>
+    <nav class="tabs">
+      <button class="tab active" data-tab="date">По дате</button>
+      <button class="tab" data-tab="person">По человеку</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-date" class="panel active">
+      <div class="controls">
+        <input type="date" id="dateInput">
+        <button class="act alt" id="btnToday">Сегодня</button>
+      </div>
+      <div id="dateResult"></div>
+    </section>
+
+    <section id="tab-person" class="panel">
+      <div class="controls">
+        <select id="personSelect"><option value="">— выберите сотрудника —</option></select>
+      </div>
+      <div id="personResult"></div>
+    </section>
+  </main>
+
+  <div id="installBanner" class="install-banner" hidden>
+    <span>Установить приложение на телефон</span>
+    <button id="installBtn">Установить</button>
+    <button id="installClose" aria-label="Закрыть">✕</button>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
