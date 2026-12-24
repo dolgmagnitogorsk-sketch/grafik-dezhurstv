@@ -2,6 +2,11 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbzmgXhr0frq19XJJUTnOhWw
 
 const $ = id => document.getElementById(id);
 
+// уже установлено как приложение? (Android/Chrome — matchMedia, iOS — navigator.standalone)
+const isStandalone =
+  window.matchMedia('(display-mode: standalone)').matches ||
+  window.navigator.standalone === true;
+
 function todayLocal() {
   const d = new Date(), p = n => String(n).padStart(2, '0');
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
@@ -96,12 +101,16 @@ function plural(n) {
   return 'дней';
 }
 
+/* ---------- баннер установки: не показываем, если уже в standalone ---------- */
+
 let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredPrompt = e;
-  $('installBanner').hidden = false;
-});
+if (!isStandalone) {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    $('installBanner').hidden = false;
+  });
+}
 $('installBtn').addEventListener('click', async () => {
   if (!deferredPrompt) return;
   deferredPrompt.prompt();
@@ -110,5 +119,9 @@ $('installBtn').addEventListener('click', async () => {
   $('installBanner').hidden = true;
 });
 $('installClose').addEventListener('click', () => { $('installBanner').hidden = true; });
+window.addEventListener('appinstalled', () => {
+  $('installBanner').hidden = true;
+  deferredPrompt = null;
+});
 
 showByDate();
