@@ -1,18 +1,16 @@
-const CACHE_NAME = 'grafik-v2';
+const CACHE_NAME = 'grafik-v3';
 const STATIC_ASSETS = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/app.js',
-  '/manifest.json',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  './',
+  './index.html',
+  './style.css',
+  './app.js',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
-  );
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(STATIC_ASSETS)));
   self.skipWaiting();
 });
 
@@ -27,8 +25,6 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-
-  // API-запросы к Apps Script — всегда из сети, без кэша
   if (url.hostname === 'script.google.com') {
     e.respondWith(
       fetch(e.request).catch(() => new Response(JSON.stringify({ error: 'Нет связи' }), {
@@ -37,9 +33,5 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-
-  // Статика — cache-first
-  e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
-  );
+  e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request)));
 });
