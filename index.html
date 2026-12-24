@@ -39,18 +39,12 @@
     </section>
   </main>
 
-  <div id="installBanner" class="install-banner" hidden>
-    <span>Установить приложение</span>
-    <button id="installBtn">Установить</button>
-    <button id="installClose" aria-label="Закрыть">✕</button>
-  </div>
-
   <script src="./app.js"></script>
   <script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
-      .catch(() => {});
-  }
-</script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' })
+        .catch(() => {});
+    }
+  </script>
 </body>
 </html>
