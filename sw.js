@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grafik-v5';
+const CACHE_NAME = 'grafik-v6';
 const PRECACHE = [
   './index.html',
   './style.css',
@@ -9,7 +9,6 @@ const PRECACHE = [
 ];
 
 self.addEventListener('install', (e) => {
-  // allSettled: один недоступный файл не ломает установку и активацию
   e.waitUntil(
     caches.open(CACHE_NAME).then((c) =>
       Promise.allSettled(PRECACHE.map((u) => c.add(u)))
@@ -30,7 +29,6 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
 
-  // API — всегда сеть, без кэша
   if (url.hostname === 'script.google.com') {
     e.respondWith(
       fetch(e.request).catch(() => new Response(JSON.stringify({ error: 'Нет связи' }), {
@@ -42,7 +40,6 @@ self.addEventListener('fetch', (e) => {
 
   if (e.request.method !== 'GET') return;
 
-  // network-first для статики: онлайн — свежие файлы, офлайн — из кэша
   e.respondWith(
     fetch(e.request)
       .then((r) => {
