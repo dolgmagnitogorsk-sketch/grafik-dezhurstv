@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grafik-v3';
+const CACHE_NAME = 'grafik-v4';
 const STATIC_ASSETS = [
   './',
   './index.html',
