@@ -66,17 +66,3 @@ button.act {
 .panel { display: none; }
 .panel.active { display: block; }
 .loading { text-align: center; color: #7b8a99; padding: 26px; font-size: 18px; }
-
-.install-banner {
-  position: fixed; bottom: 0; left: 0; right: 0;
-  background: #16283c; color: #fff; padding: 9px 11px;
-  display: flex; align-items: center; gap: 8px;
-  font-size: 13px; z-index: 100; box-shadow: 0 -2px 8px rgba(0,0,0,.2);
-}
-.install-banner button {
-  background: #4fc3f7; color: #08283c; border: none; border-radius: 7px;
-  padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
-}
-.install-banner #installClose {
-  background: transparent; color: #fff; font-size: 16px; padding: 5px 8px;
-}
