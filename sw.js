@@ -1,6 +1,5 @@
-const CACHE_NAME = 'grafik-v4';
-const STATIC_ASSETS = [
-  './',
+const CACHE_NAME = 'grafik-v5';
+const PRECACHE = [
   './index.html',
   './style.css',
   './app.js',
@@ -10,7 +9,12 @@ const STATIC_ASSETS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(STATIC_ASSETS)));
+  // allSettled: один недоступный файл не ломает установку и активацию
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((c) =>
+      Promise.allSettled(PRECACHE.map((u) => c.add(u)))
+    )
+  );
   self.skipWaiting();
 });
 
@@ -25,6 +29,8 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
+
+  // API — всегда сеть, без кэша
   if (url.hostname === 'script.google.com') {
     e.respondWith(
       fetch(e.request).catch(() => new Response(JSON.stringify({ error: 'Нет связи' }), {
@@ -33,5 +39,17 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  e.respondWith(caches.match(e.request).then((cached) => cached || fetch(e.request)));
+
+  if (e.request.method !== 'GET') return;
+
+  // network-first для статики: онлайн — свежие файлы, офлайн — из кэша
+  e.respondWith(
+    fetch(e.request)
+      .then((r) => {
+        const copy = r.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
+        return r;
+      })
+      .catch(() => caches.match(e.request))
+  );
 });
