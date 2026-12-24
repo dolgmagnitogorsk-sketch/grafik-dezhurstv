@@ -4,18 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>График дежурств</title>
-
-  <!-- PWA -->
-  <link rel="manifest" href="/manifest.json">
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#16283c">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="График">
-  <link rel="apple-touch-icon" href="/icons/icon-192.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/icons/icon-512.png">
-
-  <link rel="stylesheet" href="/style.css">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <header>
@@ -30,7 +26,7 @@
     <section id="tab-date" class="panel active">
       <div class="controls">
         <input type="date" id="dateInput">
-        <button class="act alt" id="btnToday">Сегодня</button>
+        <button class="act" id="btnToday">Сегодня</button>
       </div>
       <div id="dateResult"></div>
     </section>
@@ -44,15 +40,15 @@
   </main>
 
   <div id="installBanner" class="install-banner" hidden>
-    <span>Установить приложение на телефон</span>
+    <span>Установить приложение</span>
     <button id="installBtn">Установить</button>
     <button id="installClose" aria-label="Закрыть">✕</button>
   </div>
 
-  <script src="/app.js"></script>
+  <script src="./app.js"></script>
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
 </body>
